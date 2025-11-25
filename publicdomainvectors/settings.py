@@ -1,4 +1,8 @@
 import os
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 # Modern Scrapy için reactor ayarları
 TWISTED_REACTOR = 'twisted.internet.selectreactor.SelectReactor'
@@ -8,11 +12,14 @@ BOT_NAME = 'publicdomainvectors'
 SPIDER_MODULES = ['publicdomainvectors.spiders']
 NEWSPIDER_MODULE = 'publicdomainvectors.spiders'
 
-DATA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')
+# Get DATA_PATH from environment or use default
+DATA_PATH = os.getenv('DATA_PATH', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data'))
 
-MONGO_DATABASE = 'publicdomainvectors'
-MONGO_USERNAME = 'python'
-MONGO_PASSWORD = 'python'
+# MongoDB Configuration from environment variables
+MONGO_URI = os.getenv('MONGO_URI', '')
+MONGO_DATABASE = os.getenv('MONGO_DATABASE', 'publicdomainvectors')
+MONGO_USERNAME = os.getenv('MONGO_USERNAME', 'python')
+MONGO_PASSWORD = os.getenv('MONGO_PASSWORD', 'python')
 
 CATEGORIES = [
     'animals', 'architecture', 'backgrounds', 'business', 'flags', 'food-and-drink',
